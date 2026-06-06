@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bike Shop — Glasgow Framebuilders & Workshop, Finnieston</title>
+<meta name="description" content="Bike Shop — independent framebuilders and service workshop in Finnieston, Glasgow. Steel road, gravel, e-bikes and expert servicing since 2009." />
+
+<!-- ============================================================= -->
+<!-- GOOGLE FONTS  (display: Fraunces · body: Manrope · spec: Oswald) -->
+<!-- ============================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ================================================================
+   DESIGN TOKENS  —  every colour / font / space / timing variable
+   Bike Shop · British-racing-green + cream + burnt-orange heritage palette
+   ================================================================ */
+:root{
+  /* — Colour: racing green + soft cream + burnt-orange & honey accents — */
+  --espresso:   #14211a;   /* deep pine — text & darkest sections         */
+  --coffee:     #1b2e24;   /* racing green dark                            */
+  --coffee-2:   #25402f;   /* lifted green panel                           */
+  --paper:      #f2efe5;   /* main background — soft cream                 */
+  --paper-deep: #e6e0d0;   /* deeper cream panel                           */
+  --brass:      #c58a36;   /* warm honey accent — kickers / rules         */
+  --brass-soft: #e2aa5b;   /* lighter honey for glows                     */
+  --brass-deep: #9a6a22;   /* deep ochre for rules                        */
+  --oxblood:    #c0561f;   /* primary accent — burnt orange (CTAs)        */
+  --oxblood-br: #d76a2b;   /* brighter orange (hover)                     */
+  --clay:       #b0573a;   /* warm clay tertiary                          */
+  --steel:      #5f736a;   /* muted green-grey detail                     */
+  --ink:        #14211a;   /* primary text on light                       */
+  --ink-soft:   #47554c;   /* muted body text on light                    */
+  --cream-soft: #ede8da;   /* text on dark                                */
+  --cream-mut:  #aab9ac;   /* muted text on dark                          */
+  --line:       rgba(20,33,26,.14);  /* hairline on light                 */
+  --line-d:     rgba(242,239,229,.16);/* hairline on dark                 */
+
+  /* — Typography — */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Manrope", system-ui, sans-serif;
+  --font-spec:    "Oswald", system-ui, sans-serif;  /* spec / numbers / kickers */
+
+  /* — Spacing scale — */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: clamp(20px, 5vw, 80px);
+  --maxw: 1280px;
+
+  /* — Timing & easing — */
+  --t-fast: .3s;
+  --t-mid:  .45s;
+  --t-slow: .8s;
+  --ease-soft:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-reveal:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ================================================================
+   RESET / BASE
+   ================================================================ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+ul{ list-style:none; }
+
+/* scroll lock applied while splash is up */
+body.is-locked{ overflow:hidden; height:100vh; }
+
+/* ================================================================
+   SHARED TYPE / LAYOUT HELPERS
+   ================================================================ */
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); }
+
+.kicker{                       /* small spec-style eyebrow label */
+  font-family:var(--font-spec);
+  font-weight:500;
+  font-size:.78rem;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--brass-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:var(--s-3);
+}
+.kicker::before,.kicker.center::after{
+  content:""; width:34px; height:1px; background:var(--brass); opacity:.7;
+}
+.kicker.center{ justify-content:center; }
+.kicker.on-dark{ color:var(--brass-soft); }
+.kicker.on-dark::before,.kicker.on-dark.center::after{ background:var(--brass-soft); }
+
+.section-title{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-optical-sizing:auto;
+  font-size:clamp(2.2rem, 5.2vw, 4rem);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.section-title em{ font-style:italic; color:var(--oxblood); }
+.lead{
+  font-size:clamp(1.02rem, 1.4vw, 1.18rem);
+  color:var(--ink-soft);
+  max-width:54ch;
+}
+
+/* primary / ghost buttons */
+.btn{
+  position:relative;
+  display:inline-flex; align-items:center; gap:var(--s-3);
+  font-family:var(--font-spec);
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:.82rem;
+  padding:16px 30px;
+  border-radius:2px;
+  overflow:hidden;
+  transition:transform var(--t-mid) var(--ease-soft),
+             background var(--t-fast) ease,
+             color var(--t-fast) ease,
+             box-shadow var(--t-mid) var(--ease-soft);
+  will-change:transform;
+}
+.btn .lbl{ position:relative; z-index:2; }
+.btn-solid{ background:var(--oxblood); color:var(--paper); }
+.btn-solid:hover{ background:var(--oxblood-br); transform:translateY(-3px); box-shadow:0 14px 30px -12px rgba(192,86,31,.7); }
+.btn-ghost{ border:1px solid var(--brass-deep); color:var(--ink); }
+.btn-ghost:hover{ background:var(--brass); border-color:var(--brass); color:var(--espresso); transform:translateY(-3px); }
+.btn-arrow{ transition:transform var(--t-mid) var(--ease-soft); }
+.btn:hover .btn-arrow{ transform:translateX(5px); }
+
+/* ripple element injected by JS */
+.ripple{
+  position:absolute; border-radius:50%; transform:scale(0);
+  background:rgba(244,237,226,.35); pointer-events:none;
+  animation:ripple .65s var(--ease-out); z-index:1;
+}
+.btn-ghost .ripple{ background:rgba(27,20,16,.18); }
+@keyframes ripple{ to{ transform:scale(2.6); opacity:0; } }
+
+/* ================================================================
+   GRAIN OVERLAY  —  permanent tactile SVG noise (~4%)
+   ================================================================ */
+.grain{
+  position:fixed; inset:0; z-index:4000; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* ================================================================
+   1 · SPLASH / ENTRY PAGE
+   ================================================================ */
+#splash{
+  position:fixed; inset:0; z-index:9999; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  /* solid colour shows only as a fallback if the photo fails to load */
+  background-color:#16241c;
+  /* >>> SWAP POINT: full-screen splash photo (relative path for live site) <<< */
+  /* semi-transparent vignette sits OVER the photo so the image stays visible */
+  background-image:
+    linear-gradient(180deg, rgba(20,31,24,.45) 0%, rgba(20,31,24,.30) 45%, rgba(18,28,22,.80) 100%),
+    url("splash.jpg");
+  background-size:cover, cover;
+  background-position:center, center;
+  transition:opacity 1.1s var(--ease-out), transform 1.2s var(--ease-out), filter 1.1s var(--ease-out);
+  will-change:opacity, transform, filter;
+}
+/* cinematic exit — content lifts away first, then the image zooms + dissolves
+   to reveal the already-rendered site beneath ("rolling through the door") */
+#splash .splash-inner{ transition:opacity .5s ease, transform .6s var(--ease-out); }
+#splash.exiting .splash-inner{ opacity:0; transform:translateY(-34px) scale(.97); }
+#splash.exiting .splash-scroll-hint{ opacity:0; transition:opacity .35s ease; }
+#splash.exiting{ opacity:0; transform:scale(1.18); filter:blur(12px); pointer-events:none; }
+
+.splash-inner{ position:relative; z-index:4; padding-inline:var(--gutter); max-width:760px; }
+.splash-mark{
+  font-family:var(--font-spec); font-weight:400; letter-spacing:.5em;
+  text-transform:uppercase; font-size:.8rem; color:var(--brass-soft);
+  opacity:0; transform:translateY(14px); animation:splashUp 1.1s var(--ease-out) .25s forwards;
+}
+.splash-name{
+  font-family:var(--font-display); font-weight:400; font-optical-sizing:auto;
+  color:var(--paper); line-height:.98; letter-spacing:.005em;
+  font-size:clamp(3.2rem, 11vw, 8rem);
+  margin:var(--s-4) 0 var(--s-3);
+  opacity:0; transform:translateY(26px); animation:splashUp 1.5s var(--ease-out) .5s forwards;
+}
+.splash-name em{ font-style:italic; color:var(--brass-soft); }
+.splash-desc{
+  font-family:var(--font-body); font-weight:300; color:var(--cream-soft);
+  font-size:clamp(1rem, 1.8vw, 1.25rem); letter-spacing:.02em;
+  max-width:46ch; margin:0 auto var(--s-7);
+  opacity:0; transform:translateY(20px); animation:splashUp 1.4s var(--ease-out) .95s forwards;
+}
+.splash-cta{
+  font-family:var(--font-spec); font-weight:500; letter-spacing:.28em;
+  text-transform:uppercase; font-size:.82rem; color:var(--paper);
+  border:1px solid rgba(226,168,90,.6); padding:18px 46px; border-radius:2px;
+  position:relative; overflow:hidden; backdrop-filter:blur(2px);
+  opacity:0; transform:translateY(18px);
+  animation:splashUp 1.2s var(--ease-out) 1.4s forwards, breathe 3.4s ease-in-out 2.6s infinite;
+  transition:color var(--t-fast) ease, border-color var(--t-fast) ease, letter-spacing var(--t-fast) ease;
+}
+.splash-cta:hover{ color:var(--espresso); border-color:var(--brass-soft); letter-spacing:.32em; }
+.splash-cta::before{
+  content:""; position:absolute; inset:0; background:var(--brass-soft);
+  transform:scaleY(0); transform-origin:bottom; transition:transform var(--t-mid) var(--ease-out); z-index:-1;
+}
+.splash-cta:hover::before{ transform:scaleY(1); }
+.splash-scroll-hint{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  font-family:var(--font-spec); letter-spacing:.3em; text-transform:uppercase;
+  font-size:.62rem; color:var(--cream-mut); z-index:4;
+  opacity:0; animation:splashUp 1s var(--ease-out) 2s forwards;
+}
+@keyframes splashUp{ to{ opacity:1; transform:translateY(0); } }
+@keyframes breathe{ 0%,100%{ box-shadow:0 0 0 0 rgba(226,168,90,0);} 50%{ box-shadow:0 0 34px 2px rgba(226,168,90,.32);} }
+
+/* ================================================================
+   MAIN SITE  —  hidden + inert beneath splash until reveal
+   ================================================================ */
+/* Site reveals instantly to full opacity (never depends on a transition that could
+   stall in a backgrounded tab); the splash's zoom-dissolve provides the smooth handover. */
+#site{ visibility:hidden; pointer-events:none; }
+#site.revealed{ visibility:visible; pointer-events:auto; }
+
+/* ================================================================
+   2 · NAVIGATION
+   ================================================================ */
+.nav{
+  position:fixed; top:0; left:0; width:100%; z-index:3000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px var(--gutter);
+  transition:background var(--t-fast) ease, backdrop-filter var(--t-fast) ease,
+             border-color var(--t-fast) ease, padding var(--t-fast) ease;
+  border-bottom:1px solid transparent;
+  opacity:0; transform:translateY(-12px);
+}
+.nav.nav-in{ opacity:1; transform:translateY(0); transition:opacity 1s var(--ease-out) .2s, transform 1s var(--ease-out) .2s, background var(--t-fast) ease, backdrop-filter var(--t-fast) ease, border-color var(--t-fast) ease, padding var(--t-fast) ease; }
+.nav.scrolled{
+  background:rgba(244,237,226,.82); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line); padding:14px var(--gutter);
+}
+.nav-logo{ display:flex; align-items:center; gap:var(--s-3); }
+.nav-logo .cog{ width:26px; height:26px; color:var(--oxblood); transition:transform 1.2s var(--ease-soft); }
+.nav:hover .nav-logo .cog{ transform:rotate(180deg); }
+.nav-logo .name{
+  font-family:var(--font-display); font-weight:500; font-size:1.3rem;
+  letter-spacing:.01em; color:var(--ink);
+}
+.nav-logo .name span{ color:var(--oxblood); }
+.nav-links{ display:flex; align-items:center; gap:var(--s-6); }
+.nav-links a{
+  font-family:var(--font-spec); font-weight:400; font-size:.86rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+  position:relative; padding:6px 0; transition:color var(--t-fast) ease;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1.5px;
+  background:var(--brass); transform:scaleX(0); transform-origin:center;
+  transition:transform var(--t-mid) var(--ease-soft);
+}
+.nav-links a:hover{ color:var(--oxblood); }
+.nav-links a:hover::after{ transform:scaleX(1); }
+.nav-links a.nav-book{
+  background:var(--oxblood); color:var(--paper); padding:10px 20px; border-radius:2px;
+}
+.nav-links a.nav-book::after{ display:none; }
+.nav-links a.nav-book:hover{ background:var(--oxblood-br); color:var(--paper); }
+
+/* hamburger */
+.nav-burger{ display:none; flex-direction:column; gap:5px; padding:8px; z-index:3200; }
+.nav-burger span{ width:26px; height:2px; background:var(--ink); transition:transform .4s var(--ease-soft), opacity .3s ease; }
+.nav-burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2){ opacity:0; }
+.nav-burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* mobile slide-in panel */
+.mobile-panel{
+  position:fixed; inset:0 0 0 auto; width:min(82vw,360px); z-index:3100;
+  background:var(--coffee); transform:translateX(100%);
+  transition:transform .55s var(--ease-out);
+  display:flex; flex-direction:column; justify-content:center; gap:var(--s-5);
+  padding:var(--gutter); border-left:1px solid var(--brass-deep);
+}
+.mobile-panel.open{ transform:translateX(0); }
+.mobile-panel a{
+  font-family:var(--font-display); font-size:1.9rem; color:var(--cream-soft);
+  opacity:0; transform:translateX(28px); transition:color var(--t-fast) ease;
+}
+.mobile-panel.open a{ animation:mLink .5s var(--ease-out) forwards; }
+.mobile-panel a:hover{ color:var(--brass-soft); }
+.mobile-panel .m-meta{ margin-top:var(--s-6); font-family:var(--font-spec); letter-spacing:.16em; font-size:.78rem; color:var(--cream-mut); text-transform:uppercase; }
+@keyframes mLink{ to{ opacity:1; transform:translateX(0); } }
+.panel-backdrop{ position:fixed; inset:0; z-index:3050; background:rgba(18,28,22,.5); opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s; }
+.panel-backdrop.open{ opacity:1; visibility:visible; }
+
+/* ================================================================
+   3 · HERO
+   ================================================================ */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center;
+  padding:140px var(--gutter) 90px; overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 78% 18%, rgba(197,138,54,.16) 0%, transparent 55%),
+    radial-gradient(90% 70% at 12% 90%, rgba(192,86,31,.10) 0%, transparent 60%),
+    var(--paper);
+}
+.hero-grid{ position:relative; z-index:3; display:grid; grid-template-columns:1.15fr .85fr; gap:var(--s-9); align-items:center; width:100%; max-width:var(--maxw); margin-inline:auto; }
+.hero-kicker{ margin-bottom:var(--s-5); }
+.hero h1{
+  font-family:var(--font-display); font-weight:400; font-optical-sizing:auto;
+  font-size:clamp(2.8rem, 7vw, 5.6rem); line-height:.98; letter-spacing:-.02em; color:var(--ink);
+  margin-bottom:var(--s-5);
+}
+.hero h1 em{ font-style:italic; color:var(--oxblood); }
+/* word-by-word clip-path reveal */
+.reveal-word{ display:inline-block; overflow:hidden; vertical-align:top; }
+.reveal-word > span{ display:inline-block; transform:translateY(110%); transition:transform .7s var(--ease-reveal); }
+.hero.entered .reveal-word > span{ transform:translateY(0); }
+.hero-tag{
+  font-size:clamp(1.05rem,1.5vw,1.22rem); color:var(--ink-soft); max-width:46ch;
+  margin-bottom:var(--s-7); opacity:0; transform:translateY(18px);
+}
+.hero.entered .hero-tag{ transition:opacity 1s var(--ease-out) 1.1s, transform 1s var(--ease-out) 1.1s; opacity:1; transform:translateY(0); }
+.hero-ctas{ display:flex; gap:var(--s-4); flex-wrap:wrap; opacity:0; transform:translateY(18px); }
+.hero.entered .hero-ctas{ transition:opacity 1s var(--ease-out) 1.35s, transform 1s var(--ease-out) 1.35s; opacity:1; transform:translateY(0); }
+
+/* hero side — spec card with line-art bike */
+.hero-card{
+  position:relative; border:1px solid var(--line); background:var(--paper-deep);
+  padding:var(--s-7) var(--s-6); border-radius:3px; overflow:hidden;
+  opacity:0; transform:translateY(26px) scale(.98);
+}
+.hero.entered .hero-card{ transition:opacity 1.1s var(--ease-out) 1.5s, transform 1.1s var(--ease-out) 1.5s; opacity:1; transform:translateY(0) scale(1); }
+.hero-card .bike-art{ width:100%; color:var(--brass-deep); opacity:.9; margin-bottom:var(--s-5); }
+.hero-card .hc-row{ display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-top:1px solid var(--line); }
+.hero-card .hc-row:first-of-type{ border-top:none; }
+.hero-card .hc-k{ font-family:var(--font-spec); letter-spacing:.14em; text-transform:uppercase; font-size:.74rem; color:var(--ink-soft); }
+.hero-card .hc-v{ font-family:var(--font-display); font-size:1.15rem; color:var(--ink); }
+.hero-card .hc-v em{ font-style:italic; color:var(--oxblood); }
+
+/* drifting decorative shapes */
+.drift{ position:absolute; border-radius:50%; filter:blur(2px); opacity:.5; z-index:1; pointer-events:none; }
+.drift.d1{ width:240px; height:240px; top:-60px; right:8%; background:radial-gradient(circle,rgba(197,138,54,.28),transparent 70%); animation:drift1 22s ease-in-out infinite alternate; }
+.drift.d2{ width:300px; height:300px; bottom:-100px; left:4%; background:radial-gradient(circle,rgba(192,86,31,.18),transparent 70%); animation:drift2 26s ease-in-out infinite alternate; }
+.drift.d3{ width:160px; height:160px; top:40%; left:46%; background:radial-gradient(circle,rgba(95,115,106,.18),transparent 70%); animation:drift1 19s ease-in-out infinite alternate-reverse; }
+@keyframes drift1{ from{ transform:translate(0,0);} to{ transform:translate(40px,50px);} }
+@keyframes drift2{ from{ transform:translate(0,0);} to{ transform:translate(-50px,-40px);} }
+
+.scroll-cue{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:3; display:flex; flex-direction:column; align-items:center; gap:var(--s-2); }
+.scroll-cue .line{ width:1px; height:40px; background:linear-gradient(var(--brass),transparent); animation:cueMove 2s ease-in-out infinite; }
+.scroll-cue .txt{ font-family:var(--font-spec); letter-spacing:.28em; text-transform:uppercase; font-size:.6rem; color:var(--ink-soft); }
+@keyframes cueMove{ 0%,100%{ transform:scaleY(.5); transform-origin:top; opacity:.4;} 50%{ transform:scaleY(1); opacity:1;} }
+
+/* ================================================================
+   GENERIC SCROLL-REVEAL  (Intersection Observer)
+   ================================================================ */
+.reveal{ opacity:0; transform:translateY(30px); transition:opacity var(--t-slow) var(--ease-reveal), transform var(--t-slow) var(--ease-reveal); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+.stagger > *{ opacity:0; transform:translateY(30px); transition:opacity var(--t-slow) var(--ease-reveal), transform var(--t-slow) var(--ease-reveal); }
+.stagger.in > *{ opacity:1; transform:translateY(0); }
+
+.section{ padding:var(--s-10) 0; position:relative; }
+.section-head{ max-width:640px; margin-bottom:var(--s-8); }
+.section-head .kicker{ margin-bottom:var(--s-4); }
+.section-head.center{ margin-inline:auto; text-align:center; }
+
+/* ================================================================
+   4 · WORKSHOP  (services card grid)
+   ================================================================ */
+.workshop{ background:var(--paper); }
+.svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-5); }
+.svc-card{
+  position:relative; background:var(--paper-deep); border:1px solid var(--line);
+  border-top:3px solid var(--brass-deep); border-radius:3px; padding:var(--s-6);
+  transition:transform var(--t-mid) var(--ease-soft), box-shadow var(--t-mid) var(--ease-soft), border-color var(--t-mid) ease;
+}
+.svc-card:hover{ transform:translateY(-6px); box-shadow:0 22px 44px -24px rgba(27,20,16,.45); border-top-color:var(--oxblood); }
+.svc-card .svc-no{ font-family:var(--font-spec); font-size:.74rem; letter-spacing:.2em; color:var(--steel); }
+.svc-card h3{ font-family:var(--font-display); font-weight:500; font-size:1.5rem; color:var(--ink); margin:var(--s-3) 0 var(--s-3); }
+.svc-card p{ font-size:.95rem; color:var(--ink-soft); margin-bottom:var(--s-5); min-height:3.2em; }
+.svc-card .price{ font-family:var(--font-spec); font-weight:500; font-size:1.4rem; color:var(--oxblood); letter-spacing:.01em; }
+.svc-card .price small{ font-size:.7rem; color:var(--ink-soft); letter-spacing:.12em; text-transform:uppercase; margin-left:6px; }
+
+.svc-note{ margin-top:var(--s-7); text-align:center; font-size:.92rem; color:var(--ink-soft); }
+.svc-note strong{ color:var(--oxblood); font-weight:600; }
+
+/* ================================================================
+   5 · RANGES  (bike categories)
+   ================================================================ */
+.ranges{ background:var(--paper-deep); }
+.range-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-5); }
+.range-card{
+  position:relative; border-radius:3px; overflow:hidden; min-height:300px;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:var(--s-6);
+  color:var(--paper); isolation:isolate;
+  transition:transform var(--t-mid) var(--ease-soft), box-shadow var(--t-mid) var(--ease-soft);
+}
+.range-card::before{ content:""; position:absolute; inset:0; z-index:-2; transition:transform .9s var(--ease-soft); }
+.range-card::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(20,31,24,.15) 0%, rgba(20,31,24,.78) 100%); }
+.range-card:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -26px rgba(27,20,16,.6); }
+.range-card:hover::before{ transform:scale(1.06); }
+/* range imagery — fallback colour beneath each photo for graceful loading */
+.range-card.r1::before{ background:#24402f url("splash.jpg")          center/cover no-repeat; }
+.range-card.r2::before{ background:#3a3a22 url("cyclist.jpg")         center/cover no-repeat; }
+.range-card.r3::before{ background:#1f3b3a url("riding-2.jpg")        center/cover no-repeat; }
+.range-card.r4::before{ background:#3a2616 url("city-bike.jpg")       center/cover no-repeat; }
+.range-card.r5::before{ background:#3a2e18 url("blue-bike.jpg")       center/cover no-repeat; }
+.range-card.r6::before{ background:#1c2e22 url("green-bike.jpg")      center/cover no-repeat; }
+.range-card .r-cog{ position:absolute; top:var(--s-5); right:var(--s-5); width:30px; height:30px; color:rgba(244,237,226,.55); z-index:1; transition:transform .9s var(--ease-soft); }
+.range-card:hover .r-cog{ transform:rotate(120deg); color:var(--brass-soft); }
+.range-card h3{ font-family:var(--font-display); font-weight:500; font-size:1.7rem; line-height:1.05; }
+.range-card p{ font-size:.92rem; color:var(--cream-soft); margin:var(--s-2) 0 var(--s-4); max-width:30ch; }
+.range-card .r-price{ font-family:var(--font-spec); letter-spacing:.08em; font-size:.92rem; color:var(--brass-soft); text-transform:uppercase; }
+
+/* ================================================================
+   6 · ABOUT / OUR STORY  + count-up stats
+   ================================================================ */
+.about{ background:var(--paper); }
+.about-grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:var(--s-9); align-items:center; }
+.about-figure{ position:relative; }
+.about-figure .frame{
+  position:relative; border-radius:3px; overflow:hidden; aspect-ratio:4/5;
+  /* >>> SWAP POINT: about / workshop photo <<< */
+  background-image:linear-gradient(160deg,rgba(20,31,24,.1),rgba(20,31,24,.55)),url("splash.jpg");
+  background-size:cover; background-position:center;
+}
+/* clip-path reveal on the image */
+.about-figure .frame::after{ content:""; position:absolute; inset:0; background:var(--paper); transform-origin:right; transition:transform 1.1s var(--ease-out); }
+.about-figure.in .frame::after{ transform:scaleX(0); }
+.about-figure .badge{
+  position:absolute; bottom:-26px; left:-26px; background:var(--oxblood); color:var(--paper);
+  padding:var(--s-5) var(--s-6); border-radius:3px; box-shadow:0 20px 40px -20px rgba(192,86,31,.7);
+}
+.about-figure .badge .b-no{ font-family:var(--font-display); font-style:italic; font-size:2.4rem; line-height:1; }
+.about-figure .badge .b-tx{ font-family:var(--font-spec); letter-spacing:.16em; text-transform:uppercase; font-size:.68rem; color:var(--brass-soft); }
+.about-copy h2{ margin-bottom:var(--s-5); }
+.about-copy p{ color:var(--ink-soft); margin-bottom:var(--s-4); max-width:54ch; }
+.about-copy p strong{ color:var(--ink); font-weight:600; }
+.about-sign{ font-family:var(--font-display); font-style:italic; font-size:1.4rem; color:var(--oxblood); margin-top:var(--s-5); }
+
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-5); margin-top:var(--s-7); border-top:1px solid var(--line); padding-top:var(--s-6); }
+.stat .num{ font-family:var(--font-display); font-weight:500; font-size:clamp(2.2rem,4vw,3rem); color:var(--ink); line-height:1; }
+.stat .num em{ font-style:italic; color:var(--brass-deep); }
+.stat .lab{ font-family:var(--font-spec); letter-spacing:.14em; text-transform:uppercase; font-size:.72rem; color:var(--ink-soft); margin-top:var(--s-2); }
+
+/* ================================================================
+   7 · SPOTLIGHT  (full-width parallax feature)
+   ================================================================ */
+.spotlight{ position:relative; min-height:84vh; display:flex; align-items:center; overflow:hidden; }
+.spotlight .bg{
+  position:absolute; inset:-12% 0; z-index:0; will-change:transform;
+  /* >>> SWAP POINT: signature build hero photo <<< */
+  background-image:url("splash.jpg"); background-size:cover; background-position:center 30%;
+}
+.spotlight .veil{ position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(18,28,22,.86) 0%, rgba(18,28,22,.62) 45%, rgba(18,28,22,.42) 100%); }
+.spotlight .inner{ position:relative; z-index:2; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); width:100%; }
+.spotlight .frame{ border:1px solid rgba(226,168,90,.4); padding:clamp(28px,5vw,64px); max-width:620px; backdrop-filter:blur(1px); }
+.spotlight .kicker{ color:var(--brass-soft); margin-bottom:var(--s-4); }
+.spotlight .kicker::before{ background:var(--brass-soft); }
+.spotlight h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.4rem,5.5vw,4.2rem); color:var(--paper); line-height:1; letter-spacing:-.01em; }
+.spotlight h2 em{ font-style:italic; color:var(--brass-soft); }
+.spotlight .desc{ font-family:var(--font-display); font-style:italic; font-size:clamp(1.1rem,1.8vw,1.45rem); color:var(--cream-soft); margin:var(--s-5) 0 var(--s-6); max-width:46ch; line-height:1.5; }
+.spotlight .btn-ghost{ border-color:var(--brass-soft); color:var(--paper); }
+.spotlight .btn-ghost:hover{ background:var(--brass-soft); color:var(--espresso); }
+
+/* ================================================================
+   8 · GALLERY  (asymmetric editorial masonry)
+   ================================================================ */
+.gallery{ background:var(--paper-deep); }
+.gal-grid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:var(--s-4); }
+.gal-cell{ position:relative; overflow:hidden; border-radius:3px; isolation:isolate; }
+.gal-cell .art{ position:absolute; inset:0; z-index:-2; transition:transform .7s var(--ease-soft); }
+.gal-cell:hover .art{ transform:scale(1.06); }
+.gal-cell::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(20,31,24,.55)); z-index:-1; }
+/* gallery photography — fallback colour beneath each image */
+.gal-cell .art{ background:#1c2e22 center/cover no-repeat; }
+.gal-cell.g1 .art{ background-image:url("wheel.jpg"); }
+.gal-cell.g2 .art{ background-image:url("green-bike.jpg"); }
+.gal-cell.g3 .art{ background-image:url("mechanic.jpg"); }
+.gal-cell.g4 .art{ background-image:url("road-bike.jpg"); }
+.gal-cell.g5 .art{ background-image:url("riding-1.jpg"); }
+.gal-cell.g6 .art{ background-image:url("brown-wall-bike.jpg"); }
+.gal-cell.g7 .art{ background-image:url("red-wall-bike.jpg"); }
+.gal-cell .svgmark{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(244,237,226,.13); z-index:-1; }
+.gal-cell .svgmark svg{ width:55%; max-width:160px; }
+/* asymmetric spans */
+.gal-cell.wide{ grid-column:span 2; }
+.gal-cell.tall{ grid-row:span 2; }
+.gal-overlay{
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px; text-align:center;
+  background:rgba(192,86,31,.0); opacity:0; transition:opacity var(--t-mid) ease, background var(--t-mid) ease;
+}
+.gal-cell:hover .gal-overlay{ opacity:1; background:rgba(192,86,31,.34); }
+.gal-overlay .view{ font-family:var(--font-spec); letter-spacing:.3em; text-transform:uppercase; font-size:.78rem; color:var(--paper); border:1px solid rgba(244,237,226,.7); padding:10px 22px; transform:translateY(10px); transition:transform var(--t-mid) var(--ease-soft); }
+.gal-cell:hover .gal-overlay .view{ transform:translateY(0); }
+.gal-cap{ position:absolute; left:16px; bottom:14px; z-index:1; font-family:var(--font-display); font-style:italic; color:var(--cream-soft); font-size:1.05rem; }
+
+/* ================================================================
+   9 · TESTIMONIALS  (dark section, carousel)
+   ================================================================ */
+.testi{ background:var(--coffee); color:var(--cream-soft); position:relative; overflow:hidden; }
+.testi::before{ content:"\201C"; position:absolute; top:-40px; left:4%; font-family:var(--font-display); font-size:26rem; line-height:1; color:rgba(226,168,90,.08); pointer-events:none; }
+.testi .kicker{ color:var(--brass-soft); }
+.testi .kicker::before,.testi .kicker.center::after{ background:var(--brass-soft); }
+.testi-stage{ position:relative; max-width:840px; margin:var(--s-8) auto 0; min-height:240px; text-align:center; }
+.testi-slide{ position:absolute; inset:0; opacity:0; transform:translateX(40px); transition:opacity .8s var(--ease-out), transform .8s var(--ease-out); pointer-events:none; }
+.testi-slide.active{ opacity:1; transform:translateX(0); pointer-events:auto; position:relative; }
+.testi-slide .stars{ color:var(--brass-soft); letter-spacing:.3em; margin-bottom:var(--s-5); font-size:1rem; }
+.testi-slide blockquote{ font-family:var(--font-display); font-weight:400; font-style:italic; font-size:clamp(1.3rem,2.6vw,1.95rem); line-height:1.4; color:var(--cream-soft); margin-bottom:var(--s-5); }
+.testi-slide .who{ font-family:var(--font-spec); letter-spacing:.14em; text-transform:uppercase; font-size:.82rem; color:var(--brass-soft); }
+.testi-slide .who span{ display:block; color:var(--cream-mut); font-size:.72rem; letter-spacing:.1em; margin-top:4px; }
+.testi-dots{ display:flex; gap:var(--s-3); justify-content:center; margin-top:var(--s-7); }
+.testi-dots button{ width:9px; height:9px; border-radius:50%; background:rgba(226,168,90,.3); transition:background var(--t-fast) ease, transform var(--t-fast) ease; }
+.testi-dots button.active{ background:var(--brass-soft); transform:scale(1.3); }
+
+/* ================================================================
+   10 · BOOK A SERVICE  (contact form)
+   ================================================================ */
+.book{ background:var(--paper); }
+.book-grid{ display:grid; grid-template-columns:.85fr 1.15fr; gap:var(--s-9); align-items:start; }
+.book-aside h2{ margin-bottom:var(--s-5); }
+.book-aside .ital{ font-family:var(--font-display); font-style:italic; font-size:1.35rem; color:var(--oxblood); margin-bottom:var(--s-6); }
+.book-aside .contact-row{ display:flex; gap:var(--s-4); padding:var(--s-4) 0; border-top:1px solid var(--line); align-items:flex-start; }
+.book-aside .contact-row:last-child{ border-bottom:1px solid var(--line); }
+.book-aside .contact-row .ci{ width:22px; height:22px; color:var(--brass-deep); flex:0 0 auto; margin-top:3px; }
+.book-aside .contact-row .ck{ font-family:var(--font-spec); letter-spacing:.14em; text-transform:uppercase; font-size:.7rem; color:var(--ink-soft); }
+.book-aside .contact-row .cv{ font-size:1.02rem; color:var(--ink); }
+
+form{ background:var(--paper-deep); border:1px solid var(--line); border-radius:3px; padding:clamp(24px,3vw,40px); }
+.f-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s-5); }
+.field{ position:relative; margin-bottom:var(--s-6); }
+.field input,.field select,.field textarea{
+  width:100%; background:transparent; border:none; border-bottom:1.5px solid var(--line);
+  padding:14px 2px 8px; font-family:var(--font-body); font-size:1rem; color:var(--ink);
+  transition:border-color var(--t-fast) ease;
+}
+.field textarea{ resize:vertical; min-height:90px; }
+.field select{ color:var(--ink-soft); }
+.field input:focus,.field select:focus,.field textarea:focus{ outline:none; border-bottom-color:var(--brass); }
+.field label{
+  position:absolute; left:2px; top:14px; font-family:var(--font-body); color:var(--ink-soft);
+  font-size:1rem; pointer-events:none; transition:transform .3s var(--ease-soft), color .3s ease, font-size .3s ease;
+  transform-origin:left;
+}
+.field input:focus + label, .field input.filled + label,
+.field textarea:focus + label, .field textarea.filled + label,
+.field select:focus + label, .field select.filled + label{
+  transform:translateY(-22px) scale(.78); color:var(--brass-deep); letter-spacing:.06em;
+}
+/* animated focus underline */
+.field .focus-bar{ position:absolute; left:0; bottom:0; height:1.5px; width:100%; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform var(--t-mid) var(--ease-soft); }
+.field input:focus ~ .focus-bar, .field select:focus ~ .focus-bar, .field textarea:focus ~ .focus-bar{ transform:scaleX(1); }
+.form-submit{ width:100%; margin-top:var(--s-3); justify-content:center; }
+.form-note{ font-size:.82rem; color:var(--ink-soft); margin-top:var(--s-4); text-align:center; }
+.form-ok{ display:none; text-align:center; padding:var(--s-6); color:var(--oxblood); font-family:var(--font-display); font-style:italic; font-size:1.3rem; }
+.form-ok.show{ display:block; }
+
+/* ================================================================
+   11 · FIND US
+   ================================================================ */
+.find{ background:var(--paper-deep); }
+.find-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s-8); align-items:stretch; }
+.map{
+  position:relative; min-height:380px; border-radius:3px; overflow:hidden;
+  background:
+    linear-gradient(rgba(27,20,16,.04),rgba(27,20,16,.04)),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(27,20,16,.06) 38px 39px),
+    repeating-linear-gradient(90deg, transparent 0 38px, rgba(27,20,16,.06) 38px 39px),
+    #e4e1d2;
+  border:1px solid var(--line);
+}
+.map .road{ position:absolute; background:rgba(27,20,16,.10); }
+.map .road.r-h{ height:14px; left:0; right:0; top:54%; }
+.map .road.r-v{ width:14px; top:0; bottom:0; left:38%; }
+.map .road.r-d{ height:10px; left:-10%; right:-10%; top:20%; transform:rotate(-18deg); transform-origin:center; background:rgba(27,20,16,.07); }
+.map .river{ position:absolute; left:-5%; right:-5%; bottom:8%; height:42px; background:linear-gradient(rgba(95,115,106,.4),rgba(95,115,106,.22)); transform:rotate(-6deg); }
+.map .river .lbl{ position:absolute; right:14%; top:-2px; font-family:var(--font-display); font-style:italic; color:var(--steel); font-size:1rem; }
+.pin{ position:absolute; top:50%; left:42%; transform:translate(-50%,-100%); z-index:3; }
+.pin .head{ width:30px; height:30px; background:var(--oxblood); border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 8px 18px -6px rgba(192,86,31,.7); display:flex; align-items:center; justify-content:center; }
+.pin .head::after{ content:""; width:11px; height:11px; background:var(--paper); border-radius:50%; }
+.pin .pulse{ position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); width:30px; height:10px; background:radial-gradient(rgba(192,86,31,.4),transparent 70%); animation:pinPulse 2.2s ease-in-out infinite; }
+@keyframes pinPulse{ 0%,100%{ transform:translateX(-50%) scale(.7); opacity:.5;} 50%{ transform:translateX(-50%) scale(1.3); opacity:1;} }
+.find-info h2{ margin-bottom:var(--s-5); }
+.find-info .addr{ font-family:var(--font-display); font-size:1.5rem; color:var(--ink); line-height:1.4; margin-bottom:var(--s-5); }
+.find-info .transport{ display:flex; gap:var(--s-3); padding:var(--s-4); background:var(--paper); border-left:3px solid var(--brass); border-radius:0 3px 3px 0; margin-bottom:var(--s-5); }
+.find-info .transport .ic{ width:24px; height:24px; color:var(--brass-deep); flex:0 0 auto; }
+.find-info .transport p{ font-size:.95rem; color:var(--ink-soft); }
+.hours-list{ margin-top:var(--s-3); }
+.hours-list li{ display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line); font-size:.96rem; }
+.hours-list li span:first-child{ font-family:var(--font-spec); letter-spacing:.08em; text-transform:uppercase; font-size:.82rem; color:var(--ink-soft); }
+.hours-list li.closed span:last-child{ color:var(--oxblood); }
+.hours-list li.today{ color:var(--ink); font-weight:600; }
+
+/* ================================================================
+   12 · FOOTER
+   ================================================================ */
+.footer{ background:var(--espresso); color:var(--cream-soft); border-top:3px solid var(--brass-deep); padding:var(--s-9) 0 var(--s-6); }
+.footer-top{ text-align:center; margin-bottom:var(--s-8); }
+.footer .wordmark{ font-family:var(--font-display); font-weight:500; font-size:clamp(2.2rem,5vw,3.4rem); color:var(--paper); }
+.footer .wordmark span{ color:var(--brass-soft); font-style:italic; }
+.footer .ftag{ font-family:var(--font-display); font-style:italic; color:var(--brass-soft); font-size:1.15rem; margin-top:var(--s-2); }
+.footer-social{ display:flex; gap:var(--s-6); justify-content:center; margin-top:var(--s-5); }
+.footer-social a{ font-family:var(--font-spec); letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; color:var(--cream-mut); transition:letter-spacing var(--t-fast) ease, color var(--t-fast) ease; }
+.footer-social a:hover{ color:var(--brass-soft); letter-spacing:.28em; }
+.footer-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s-7); border-top:1px solid var(--line-d); padding-top:var(--s-7); }
+.footer-cols h4{ font-family:var(--font-spec); letter-spacing:.18em; text-transform:uppercase; font-size:.78rem; color:var(--brass-soft); margin-bottom:var(--s-4); }
+.footer-cols p,.footer-cols a{ color:var(--cream-mut); font-size:.95rem; line-height:1.9; display:block; transition:color var(--t-fast) ease; }
+.footer-cols a:hover{ color:var(--brass-soft); }
+.footer-copy{ text-align:center; margin-top:var(--s-8); font-family:var(--font-spec); letter-spacing:.24em; text-transform:uppercase; font-size:.68rem; color:var(--cream-mut); }
+
+/* ================================================================
+   MAIN-PAGE LIVELINESS  —  scroll progress · marquee · drifting accents
+   ================================================================ */
+
+/* scroll-progress bar (sits under the splash, above the nav) */
+.scroll-progress{
+  position:fixed; top:0; left:0; height:3px; width:100%; z-index:3500;
+  background:linear-gradient(90deg, var(--oxblood), var(--brass-soft));
+  transform:scaleX(0); transform-origin:left; will-change:transform;
+}
+
+/* infinite marquee ticker strip between hero and workshop */
+.marquee{
+  background:var(--espresso); color:var(--cream-soft);
+  border-block:1px solid var(--brass-deep); overflow:hidden; position:relative;
+}
+.marquee .track{
+  display:flex; width:max-content; gap:0;
+  animation:marquee 34s linear infinite; will-change:transform;
+}
+.marquee:hover .track{ animation-play-state:paused; }
+.marquee .item{
+  display:inline-flex; align-items:center; gap:var(--s-5);
+  padding:18px var(--s-6); white-space:nowrap;
+  font-family:var(--font-spec); letter-spacing:.22em; text-transform:uppercase;
+  font-size:.92rem; color:var(--cream-soft);
+}
+.marquee .item .star{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--brass-soft); vertical-align:middle; }
+.marquee .item em{ color:var(--brass-soft); font-style:normal; }
+@keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+/* gentle continuous float on the hero spec card (starts after entrance) */
+.hero.entered .hero-card{ animation:floatCard 7s ease-in-out 1.8s infinite; }
+@keyframes floatCard{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-12px);} }
+
+/* slow shifting aurora behind the hero — transform-animated (GPU-composited, no
+   per-frame repaint) for guaranteed-smooth motion */
+.hero-aurora{
+  position:absolute; inset:-30%; z-index:1; pointer-events:none; opacity:.6;
+  background:
+    radial-gradient(38% 42% at 30% 35%, rgba(192,86,31,.12), transparent 70%),
+    radial-gradient(42% 48% at 70% 65%, rgba(37,64,47,.18), transparent 70%);
+  animation:aurora 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes aurora{
+  from{ transform:translate3d(-2%, -1%, 0) scale(1.05); }
+  to{   transform:translate3d(3%, 2%, 0)  scale(1.12); }
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width:1024px){
+  .hero-grid{ grid-template-columns:1fr; gap:var(--s-7); }
+  .hero-card{ max-width:460px; }
+  .about-grid,.book-grid,.find-grid{ grid-template-columns:1fr; gap:var(--s-8); }
+  .svc-grid,.range-grid{ grid-template-columns:repeat(2,1fr); }
+  .gal-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:680px){
+  :root{ --s-10:84px; --s-9:64px; }
+  .nav-links{ display:none; }
+  .nav-burger{ display:flex; }
+  .svc-grid,.range-grid,.stats,.footer-cols,.f-row{ grid-template-columns:1fr; }
+  .stats{ gap:var(--s-6); }
+  .gal-grid{ grid-template-columns:1fr 1fr; grid-auto-rows:150px; }
+  .gal-cell.wide{ grid-column:span 2; }
+  .gal-cell.tall{ grid-row:span 1; }
+  .about-figure .badge{ left:0; }
+  .testi::before{ font-size:16rem; }
+}
+
+/* ================================================================
+   REDUCED MOTION
+   ================================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; scroll-behavior:auto !important; }
+  .reveal,.stagger > *,.hero-tag,.hero-ctas,.hero-card{ opacity:1 !important; transform:none !important; }
+  .reveal-word > span{ transform:none !important; }
+}
+</style>
+</head>
+<body class="is-locked">
+
+<!-- ============================================================= -->
+<!-- GRAIN OVERLAY                                                   -->
+<!-- ============================================================= -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================= -->
+<!-- 1 · SPLASH / ENTRY PAGE                                         -->
+<!-- ============================================================= -->
+<div id="splash">
+  <div class="splash-inner">
+    <p class="splash-mark">Glasgow · Est. 2009 · Finnieston</p>
+    <h1 class="splash-name">Bike <em>Shop</em></h1>
+    <p class="splash-desc">Independent framebuilders, fitters and a proper service workshop — under the crane on the banks of the Clyde.</p>
+    <button class="splash-cta" id="enterBtn">Roll In</button>
+  </div>
+  <p class="splash-scroll-hint">A Glasgow bike shop, built by hand</p>
+</div>
+
+<!-- ============================================================= -->
+<!-- MAIN SITE  (inert until splash reveal)                          -->
+<!-- ============================================================= -->
+<main id="site">
+
+  <!-- scroll-progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ===================== 2 · NAVIGATION ===================== -->
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#hero" class="nav-logo" aria-label="Bike Shop home">
+      <svg class="cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/>
+        <path d="M6 17 L10 8 H15 M10 8 L13 17 M15 8 L18 17" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="17" r="1"/><circle cx="18" cy="17" r="1"/>
+      </svg>
+      <span class="name">Bike Shop<span>.</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#workshop">Workshop</a></li>
+      <li><a href="#ranges">Bikes</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testi">Reviews</a></li>
+      <li><a href="#book" class="nav-book">Book a Service</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- mobile slide-in panel -->
+  <div class="panel-backdrop" id="panelBackdrop"></div>
+  <aside class="mobile-panel" id="mobilePanel" aria-label="Mobile menu">
+    <a href="#workshop">Workshop</a>
+    <a href="#ranges">Bikes</a>
+    <a href="#about">Our Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testi">Reviews</a>
+    <a href="#book">Book a Service</a>
+    <p class="m-meta">0141 332 0985<br>412 Argyle St, Finnieston</p>
+  </aside>
+
+  <!-- ===================== 3 · HERO ===================== -->
+  <header class="hero" id="hero">
+    <div class="hero-aurora" aria-hidden="true"></div>
+    <div class="drift d1"></div><div class="drift d2"></div><div class="drift d3"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker hero-kicker">Bike Shop · Workshop · Framebuilders</span>
+        <h1 id="heroTitle">
+          <span class="reveal-word"><span>Built</span></span>
+          <span class="reveal-word"><span>for</span></span>
+          <span class="reveal-word"><span>the</span></span>
+          <span class="reveal-word"><span><em>long</em></span></span>
+          <span class="reveal-word"><span><em>road</em></span></span>
+          <span class="reveal-word"><span>home.</span></span>
+        </h1>
+        <p class="hero-tag">From the cobbles of Finnieston to the climbs of the Campsies — we build, fit and care for bikes that earn their keep. Hand-assembled in Glasgow, ridden everywhere.</p>
+        <div class="hero-ctas">
+          <a href="#ranges" class="btn btn-solid" data-ripple><span class="lbl">Explore the Bikes</span><span class="btn-arrow">→</span></a>
+          <a href="#book" class="btn btn-ghost" data-ripple><span class="lbl">Book a Service</span></a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <!-- line-art road bike -->
+        <svg class="bike-art" viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="42" cy="78" r="26"/><circle cx="178" cy="78" r="26"/>
+          <path d="M42 78 L92 78 L132 30 M92 78 L122 78 L178 78 M122 78 L142 30 H118 M132 30 L150 30"/>
+          <path d="M132 30 L128 22 M150 30 L156 24 L150 24"/>
+          <circle cx="42" cy="78" r="2.5" fill="currentColor"/><circle cx="178" cy="78" r="2.5" fill="currentColor"/>
+          <path d="M92 78 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
+        </svg>
+        <div class="hc-row"><span class="hc-k">Established</span><span class="hc-v"><em>2009</em></span></div>
+        <div class="hc-row"><span class="hc-k">Bikes serviced</span><span class="hc-v">14,000+</span></div>
+        <div class="hc-row"><span class="hc-k">Workshop turnaround</span><span class="hc-v">48 hrs</span></div>
+        <div class="hc-row"><span class="hc-k">Cytech qualified</span><span class="hc-v"><em>Level 3</em></span></div>
+      </aside>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span class="txt">Scroll</span><span class="line"></span></div>
+  </header>
+
+  <!-- ===================== MARQUEE TICKER ===================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span class="item">Servicing &amp; Repairs <span class="star"></span> Hand-Built Wheels <span class="star"></span> <em>Bike Fitting</em> <span class="star"></span> E-Bike Specialists <span class="star"></span> Custom Framebuilds <span class="star"></span> Free First-Year Servicing <span class="star"></span></span>
+      <span class="item">Servicing &amp; Repairs <span class="star"></span> Hand-Built Wheels <span class="star"></span> <em>Bike Fitting</em> <span class="star"></span> E-Bike Specialists <span class="star"></span> Custom Framebuilds <span class="star"></span> Free First-Year Servicing <span class="star"></span></span>
+    </div>
+  </div>
+
+  <!-- ===================== 4 · WORKSHOP (services) ===================== -->
+  <section class="section workshop" id="workshop">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">The Workshop</span>
+        <h2 class="section-title">Servicing that keeps you <em>rolling</em>.</h2>
+        <p class="lead">Every job is done by hand on the bench, torque-checked, and road-tested before it leaves us. Drop-in or book ahead — most work turned around inside two days.</p>
+      </div>
+      <div class="svc-grid stagger">
+        <article class="svc-card" data-tilt>
+          <span class="svc-no">01 / Tune</span>
+          <h3>Essential Service</h3>
+          <p>Gears and brakes dialled, drivetrain degreased, bolts torqued, tyres checked. The quick fettle.</p>
+          <div class="price">£45</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">02 / Care</span>
+          <h3>Full Service</h3>
+          <p>Strip, clean and rebuild of all moving parts, new cables where needed, wheels trued and tensioned.</p>
+          <div class="price">£85</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">03 / Pro</span>
+          <h3>Pro Overhaul</h3>
+          <p>Full teardown to the frame, every bearing serviced or replaced, fresh consumables throughout.</p>
+          <div class="price">£140</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">04 / Quick</span>
+          <h3>Gear &amp; Brake Tune</h3>
+          <p>Crisp shifting and sharp stopping in under an hour. The most-booked job on the bench.</p>
+          <div class="price">£30</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">05 / Wheels</span>
+          <h3>Wheel True &amp; Tension</h3>
+          <p>Buckles taken out, spoke tension balanced and stress-relieved for a wheel that stays straight.</p>
+          <div class="price">£20 <small>per wheel</small></div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">06 / Build</span>
+          <h3>Custom Wheel Build</h3>
+          <p>Hand-laced to your hubs and rims, tensioned on the Park stand. Built to last Scottish roads.</p>
+          <div class="price">£120 <small>from</small></div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">07 / E-bike</span>
+          <h3>E-Bike Diagnostic</h3>
+          <p>Bosch &amp; Shimano motor read-out, firmware update, battery health check and full safety inspection.</p>
+          <div class="price">£40</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">08 / Fit</span>
+          <h3>Precision Bike Fit</h3>
+          <p>A 90-minute dynamic fit — saddle, reach and cleats set to your body. Comfort and watts, both.</p>
+          <div class="price">£75</div>
+        </article>
+        <article class="svc-card">
+          <span class="svc-no">09 / Fix</span>
+          <h3>Puncture &amp; Tubeless</h3>
+          <p>Walk-in puncture repair from £12, or a full tubeless conversion sealed and inflated for £35.</p>
+          <div class="price">£12 <small>from</small></div>
+        </article>
+      </div>
+      <p class="svc-note reveal">Students &amp; NHS staff — <strong>10% off all labour</strong> with ID. Bikes bought from us are serviced free for the first year.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 5 · RANGES (bikes) ===================== -->
+  <section class="section ranges" id="ranges">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">The Bikes</span>
+        <h2 class="section-title">Ranges for every <em>Glasgow</em> mile.</h2>
+        <p class="lead">From a steel commuter for the Clyde path to a hand-built climber for the hills beyond — every bike is set up, safety-checked and fitted to you before you ride away.</p>
+      </div>
+      <div class="range-grid stagger">
+        <article class="range-card r1">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>Steel Road</h3>
+          <p>Classic skinny-tube road bikes that ride like silk and last a lifetime.</p>
+          <span class="r-price">From £1,295</span>
+        </article>
+        <article class="range-card r2">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>Gravel &amp; Adventure</h3>
+          <p>Drop-bar do-anything bikes for canal paths, forest tracks and the long way round.</p>
+          <span class="r-price">From £1,450</span>
+        </article>
+        <article class="range-card r3">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>Electric</h3>
+          <p>Bosch &amp; Shimano-powered e-bikes that flatten the hills and shrink the commute.</p>
+          <span class="r-price">From £1,899</span>
+        </article>
+        <article class="range-card r4">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>City &amp; Commuter</h3>
+          <p>Upright, mudguarded and rack-ready — built for rain, cobbles and everyday graft.</p>
+          <span class="r-price">From £695</span>
+        </article>
+        <article class="range-card r5">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>Kids' Bikes</h3>
+          <p>Light, tough first bikes — with a trade-in scheme for when they shoot up a size.</p>
+          <span class="r-price">From £260</span>
+        </article>
+        <article class="range-card r6">
+          <svg class="r-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <h3>Custom Framebuilds</h3>
+          <p>Our own steel frames, brazed and painted in-house to your exact geometry.</p>
+          <span class="r-price">From £2,400</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 · ABOUT / OUR STORY ===================== -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure class="about-figure reveal-fig">
+          <div class="frame"></div>
+          <div class="badge">
+            <div class="b-no">16</div>
+            <div class="b-tx">Years on Argyle St</div>
+          </div>
+        </figure>
+        <div class="about-copy">
+          <div class="reveal">
+            <span class="kicker">Our Story</span>
+            <h2 class="section-title">Brazed, built and <em>ridden</em> in Glasgow.</h2>
+          </div>
+          <div class="reveal">
+            <p>Our wee shop opened in <strong>2009</strong> in a draughty unit off Argyle Street, with one workstand, a kettle and a wall of secondhand steel. Founder <strong>Euan Mackay</strong> learned his trade wrenching for a Belgian race team before bringing it home to Finnieston.</p>
+            <p>Today we're a proper workshop and shop floor under the Finnieston Crane — still building wheels by hand, still brazing our own frames out the back, still putting the kettle on. We sell bikes we'd ride ourselves, and we look after them long after the sale.</p>
+            <p>We're a Glasgow shop to the bone: we sponsor the local CX league, run free Saturday maintenance mornings, and know every pothole between here and Loch Lomond.</p>
+            <p class="about-sign">— Euan &amp; the workshop crew</p>
+          </div>
+          <div class="stats reveal">
+            <div class="stat"><div class="num" data-count="14000" data-suffix="+">0</div><div class="lab">Bikes serviced</div></div>
+            <div class="stat"><div class="num" data-count="16" data-prefix="Est. 20"><em>0</em></div><div class="lab">On Argyle Street</div></div>
+            <div class="stat"><div class="num" data-count="100" data-suffix="%">0</div><div class="lab">Built by hand</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7 · SPOTLIGHT ===================== -->
+  <section class="spotlight" id="spotlight">
+    <div class="bg" id="spotBg"></div>
+    <div class="veil"></div>
+    <div class="inner">
+      <div class="frame reveal">
+        <span class="kicker">The Signature Build</span>
+        <h2>The <em>Finnieston</em><br>Flyer</h2>
+        <p class="desc">Our house steel road frame — Reynolds 853 tubing, brazed and painted in Glasgow oxblood, built to carry you from the Clyde to the Campsies and never once complain.</p>
+        <a href="#book" class="btn btn-ghost" data-ripple><span class="lbl">Build Yours</span><span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 · GALLERY ===================== -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="kicker center">From the Floor</span>
+        <h2 class="section-title">The shop, the steel, the <em>rides</em>.</h2>
+      </div>
+      <div class="gal-grid stagger">
+        <div class="gal-cell g1 tall">
+          <div class="art"></div>
+          <span class="gal-cap">Hand-built wheels</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g2 wide">
+          <div class="art"></div>
+          <span class="gal-cap">The wall of steel</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g3">
+          <div class="art"></div>
+          <span class="gal-cap">On the bench</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g4">
+          <div class="art"></div>
+          <span class="gal-cap">Fresh from the build</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g5 wide">
+          <div class="art"></div>
+          <span class="gal-cap">Saturday club run</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g6">
+          <div class="art"></div>
+          <span class="gal-cap">City classics</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+        <div class="gal-cell g7 tall">
+          <div class="art"></div>
+          <span class="gal-cap">Custom paint</span>
+          <div class="gal-overlay"><span class="view">View</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 · TESTIMONIALS ===================== -->
+  <section class="section testi" id="testi">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="kicker center on-dark">Word on the Street</span>
+        <h2 class="section-title" style="color:var(--paper)">What Glasgow <em style="color:var(--brass-soft)">says</em>.</h2>
+      </div>
+      <div class="testi-stage" id="testiStage">
+        <div class="testi-slide active">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Took my auld Dawes in expecting bad news and Euan had it shifting like new for forty quid. Honest, quick, and they didnae try to sell me a new bike. Pure sound.”</blockquote>
+          <div class="who">Stewart M. <span>Dennistoun · commuter</span></div>
+        </div>
+        <div class="testi-slide">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Bought my first proper road bike here and the fit session was worth every penny. First shop that actually listened instead of flogging me the dearest thing on the floor.”</blockquote>
+          <div class="who">Aileen R. <span>Shawlands · weekend rider</span></div>
+        </div>
+        <div class="testi-slide">
+          <div class="stars">★★★★★</div>
+          <blockquote>“The Finnieston Flyer they built me is a thing of beauty. Rode it from Glasgow Green to Balloch and back and it never put a foot wrong. Cannae fault the workshop.”</blockquote>
+          <div class="who">Daniel O. <span>Finnieston · club cyclist</span></div>
+        </div>
+        <div class="testi-slide">
+          <div class="stars">★★★★★</div>
+          <blockquote>“My wee boy's bike gets serviced free and they always have time for a blether. A proper local shop — exactly what the West End needed.”</blockquote>
+          <div class="who">Marie C. <span>Partick · mum of two</span></div>
+        </div>
+        <div class="testi-slide">
+          <div class="stars">★★★★★</div>
+          <blockquote>“Trued my wheel while I waited and charged me a tenner. Try getting that anywhere else in the city. These folk actually know bikes.”</blockquote>
+          <div class="who">Greg T. <span>Govanhill · bike courier</span></div>
+        </div>
+      </div>
+      <div class="testi-dots" id="testiDots" role="tablist" aria-label="Testimonials"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 · BOOK A SERVICE ===================== -->
+  <section class="section book" id="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-aside reveal">
+          <span class="kicker">Book In</span>
+          <h2 class="section-title">Book your <em>service</em>.</h2>
+          <p class="ital">Tell us what it's doing — we'll tell you what it needs.</p>
+          <div class="contact-row">
+            <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div><div class="ck">Call the workshop</div><div class="cv">0141 332 0985</div></div>
+          </div>
+          <div class="contact-row">
+            <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <div><div class="ck">Email us</div><div class="cv">workshop@bikeshop-glasgow.co.uk</div></div>
+          </div>
+          <div class="contact-row">
+            <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div class="ck">Find the shop</div><div class="cv">412 Argyle Street, Finnieston, G3 8UH</div></div>
+          </div>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <div class="f-row">
+            <div class="field"><input type="text" id="f-name" required><label for="f-name">Your name</label><span class="focus-bar"></span></div>
+            <div class="field"><input type="tel" id="f-phone" required><label for="f-phone">Phone</label><span class="focus-bar"></span></div>
+          </div>
+          <div class="field"><input type="email" id="f-email" required><label for="f-email">Email address</label><span class="focus-bar"></span></div>
+          <div class="f-row">
+            <div class="field">
+              <select id="f-service" required>
+                <option value="" selected disabled hidden></option>
+                <option>Essential Service — £45</option>
+                <option>Full Service — £85</option>
+                <option>Pro Overhaul — £140</option>
+                <option>Gear &amp; Brake Tune — £30</option>
+                <option>Wheel True / Build</option>
+                <option>E-Bike Diagnostic — £40</option>
+                <option>Precision Bike Fit — £75</option>
+                <option>New bike enquiry</option>
+              </select>
+              <label for="f-service">Service required</label><span class="focus-bar"></span>
+            </div>
+            <div class="field"><input type="date" id="f-date" required><label for="f-date" class="filled">Preferred date</label><span class="focus-bar"></span></div>
+          </div>
+          <div class="field"><input type="text" id="f-bike"><label for="f-bike">Bike make &amp; model</label><span class="focus-bar"></span></div>
+          <div class="field"><textarea id="f-notes"></textarea><label for="f-notes">What's it doing? (optional)</label><span class="focus-bar"></span></div>
+          <button type="submit" class="btn btn-solid form-submit" data-ripple><span class="lbl">Send Booking Request</span><span class="btn-arrow">→</span></button>
+          <p class="form-note">We'll confirm your slot by phone within one working day.</p>
+          <div class="form-ok" id="formOk">Cheers — booking request received. We'll be in touch shortly to confirm your slot.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 11 · FIND US ===================== -->
+  <section class="section find" id="find">
+    <div class="wrap">
+      <div class="find-grid">
+        <div class="map reveal" aria-label="Map showing the Bike Shop in Finnieston">
+          <div class="road r-h"></div><div class="road r-v"></div><div class="road r-d"></div>
+          <div class="river"><span class="lbl">River Clyde</span></div>
+          <div class="pin"><div class="head"></div><div class="pulse"></div></div>
+        </div>
+        <div class="find-info reveal">
+          <span class="kicker">Find Us</span>
+          <h2 class="section-title">Under the <em>crane</em>.</h2>
+          <p class="addr">412 Argyle Street<br>Finnieston, Glasgow<br>G3 8UH</p>
+          <div class="transport">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            <p>Two minutes from <strong>Exhibition Centre</strong> rail and the SEC. A short roll along the Clyde from Finnieston Quay — bike parking right outside the door.</p>
+          </div>
+          <ul class="hours-list">
+            <li class="closed"><span>Monday</span><span>Closed</span></li>
+            <li><span>Tuesday</span><span>9:00 – 18:00</span></li>
+            <li><span>Wednesday</span><span>9:00 – 18:00</span></li>
+            <li><span>Thursday</span><span>9:00 – 18:00</span></li>
+            <li><span>Friday</span><span>9:00 – 18:00</span></li>
+            <li><span>Saturday</span><span>9:00 – 17:00</span></li>
+            <li><span>Sunday</span><span>11:00 – 16:00</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 · FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="wordmark">Bike <span>Shop</span></div>
+        <p class="ftag">Built by hand, under the crane.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Strava">Strava</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Opening Hours</h4>
+          <p>Mon — Closed<br>Tue–Fri — 9:00–18:00<br>Sat — 9:00–17:00<br>Sun — 11:00–16:00</p>
+        </div>
+        <div>
+          <h4>Find Us</h4>
+          <p>412 Argyle Street<br>Finnieston, Glasgow<br>G3 8UH<br>0141 332 0985</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#workshop">Workshop</a>
+          <a href="#ranges">The Bikes</a>
+          <a href="#about">Our Story</a>
+          <a href="#book">Book a Service</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2009–2026 Bike Shop · Finnieston, Glasgow · Made by hand</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+/* ================================================================
+   BIKE SHOP — interaction layer (vanilla JS only)
+   ================================================================ */
+(function(){
+  "use strict";
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1 · SPLASH ENTRY → cinematic reveal ---------- */
+  const splash  = document.getElementById('splash');
+  const enterBtn= document.getElementById('enterBtn');
+  const site    = document.getElementById('site');
+  const nav     = document.getElementById('nav');
+  const hero    = document.getElementById('hero');
+
+  function revealSite(){
+    // reveal & enable the main site, restore scroll
+    site.classList.add('revealed');
+    document.body.classList.remove('is-locked');
+    nav.classList.add('nav-in');
+    // play the hero entrance once visible (setTimeout — fires reliably even if
+    // the tab is briefly backgrounded, where requestAnimationFrame can be paused)
+    setTimeout(()=> hero.classList.add('entered'), 60);
+  }
+  function enter(){
+    if(splash.classList.contains('exiting')) return;
+    splash.classList.add('exiting');     // content lifts out, image zooms + dissolves
+    // cross-fade the site in beneath the dissolving splash
+    setTimeout(revealSite, 280);
+    // remove splash from the DOM entirely once the exit transition completes
+    setTimeout(()=>{ splash.remove(); }, 1250);
+  }
+  enterBtn.addEventListener('click', enter);
+  // allow Enter key / click anywhere on splash as a fallback
+  document.addEventListener('keydown', e=>{
+    if((e.key==='Enter'||e.key===' ') && document.getElementById('splash')) { e.preventDefault(); enter(); }
+  });
+
+  /* ---------- 2 · NAV scroll state + scroll-progress + mobile panel ---------- */
+  const progress = document.getElementById('scrollProgress');
+  const onScroll = ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    // scroll-progress bar (transform scaleX — GPU-friendly, no layout)
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? window.scrollY / max : 0;
+    progress.style.transform = 'scaleX(' + p + ')';
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const panel  = document.getElementById('mobilePanel');
+  const pBack  = document.getElementById('panelBackdrop');
+  function setMenu(open){
+    burger.classList.toggle('open', open);
+    panel.classList.toggle('open', open);
+    pBack.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    // stagger mobile links
+    if(open){ [...panel.querySelectorAll('a')].forEach((a,i)=> a.style.animationDelay=(0.1+i*0.07)+'s'); }
+  }
+  burger.addEventListener('click', ()=> setMenu(!panel.classList.contains('open')));
+  pBack.addEventListener('click', ()=> setMenu(false));
+  panel.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMenu(false)));
+
+  /* ---------- 3 · Smooth eased anchor scrolling ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(link=>{
+    link.addEventListener('click', e=>{
+      const id = link.getAttribute('href');
+      if(id==='#' || id.length<2) return;
+      const target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      const y = target.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top:y, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- 4 · Scroll reveals (Intersection Observer) ---------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const el = en.target;
+        if(el.classList.contains('stagger')){
+          [...el.children].forEach((c,i)=> c.style.transitionDelay = (i*0.12)+'s');
+        }
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  }, { threshold:0.16, rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal, .stagger').forEach(el=> io.observe(el));
+
+  /* about figure clip-path reveal */
+  const figIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); figIO.unobserve(en.target); } });
+  }, { threshold:0.3 });
+  document.querySelectorAll('.about-figure').forEach(el=> figIO.observe(el));
+
+  /* ---------- 5 · Count-up stats ---------- */
+  const countIO = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(!en.isIntersecting) return;
+      const el = en.target;
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const wrapEm = el.querySelector('em') ? true : false;
+      const render = (val)=>{
+        const out = prefix + val.toLocaleString('en-GB') + suffix;
+        el.innerHTML = wrapEm ? '<em>'+out+'</em>' : out;
+      };
+      countIO.unobserve(el);
+      // reduced motion → jump straight to the final figure (no animation frame needed)
+      if(reduceMotion){ render(target); return; }
+      const dur = 1600, start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/dur, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        render(Math.round(target * eased));
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold:0.6 });
+  document.querySelectorAll('[data-count]').forEach(el=> countIO.observe(el));
+
+  /* ---------- 6 · Spotlight parallax ---------- */
+  const spotBg = document.getElementById('spotBg');
+  const spot = document.getElementById('spotlight');
+  if(spotBg && !reduceMotion){
+    let ticking=false;
+    window.addEventListener('scroll', ()=>{
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(()=>{
+        const r = spot.getBoundingClientRect();
+        if(r.bottom>0 && r.top<window.innerHeight){
+          const rate = (window.innerHeight - r.top) * 0.12;
+          spotBg.style.transform = 'translateY('+ (rate-40) +'px)';
+        }
+        ticking=false;
+      });
+    }, {passive:true});
+  }
+
+  /* ---------- 7 · Testimonials carousel ---------- */
+  const slides = [...document.querySelectorAll('.testi-slide')];
+  const dotsWrap = document.getElementById('testiDots');
+  let idx=0, timer=null;
+  slides.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Review '+(i+1));
+    if(i===0) b.classList.add('active');
+    b.addEventListener('click', ()=>{ go(i); restart(); });
+    dotsWrap.appendChild(b);
+  });
+  const dots=[...dotsWrap.children];
+  function go(n){
+    slides[idx].classList.remove('active'); dots[idx].classList.remove('active');
+    idx=(n+slides.length)%slides.length;
+    slides[idx].classList.add('active'); dots[idx].classList.add('active');
+  }
+  function restart(){ if(timer) clearInterval(timer); timer=setInterval(()=>go(idx+1), 5500); }
+  restart();
+  const stage=document.getElementById('testiStage');
+  stage.addEventListener('mouseenter', ()=>{ if(timer) clearInterval(timer); });
+  stage.addEventListener('mouseleave', restart);
+
+  /* ---------- 8 · Floating-label form ---------- */
+  document.querySelectorAll('.field input, .field select, .field textarea').forEach(inp=>{
+    const sync=()=> inp.classList.toggle('filled', inp.value.trim()!=='');
+    inp.addEventListener('input', sync);
+    inp.addEventListener('change', sync);
+    inp.addEventListener('blur', sync);
+  });
+  const form = document.getElementById('bookForm');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    form.querySelectorAll('input,select,textarea,button,label,.f-row,.field,.form-note').forEach(el=> el.style.display='none');
+    document.getElementById('formOk').classList.add('show');
+  });
+
+  /* ---------- 9 · Button ripple ---------- */
+  document.querySelectorAll('[data-ripple]').forEach(btn=>{
+    btn.addEventListener('pointerdown', e=>{
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const r = document.createElement('span');
+      r.className='ripple';
+      r.style.width=r.style.height=size+'px';
+      r.style.left=(e.clientX-rect.left-size/2)+'px';
+      r.style.top =(e.clientY-rect.top -size/2)+'px';
+      btn.appendChild(r);
+      setTimeout(()=> r.remove(), 700);
+    });
+  });
+
+  /* ---------- 10 · default the date field to tomorrow ---------- */
+  (function(){
+    const d=new Date(); d.setDate(d.getDate()+1);
+    const iso=d.toISOString().split('T')[0];
+    const df=document.getElementById('f-date');
+    if(df){ df.min=new Date().toISOString().split('T')[0]; df.value=iso; df.classList.add('filled'); }
+  })();
+
+})();
+</script>
+</body>
+</html>
